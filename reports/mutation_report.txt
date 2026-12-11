@@ -1,0 +1,56 @@
+mutant phase_mode=0
+  tb_error_lines      : 4
+  tb_verdict          : SIM_RESULT FAIL phase_mode=0 errors=4 checks=48
+  tb_summary          : TB_SUMMARY phase_mode=0 errors=4 checks=48 acks=8 beats=[s0=127,s1=31,s2=18,s3=15] edges=[222,226,139,246]
+  tb_caught           : 1 (need TB_ERROR + SIM_RESULT FAIL)
+  checker_exit        : 1
+  checker_caught      : 1 (need nonzero)
+  first TB_ERRORs    :
+    TB_ERROR t=2645.000 ns: consumer: tag=127 != src count=126 (phantom pulse)
+    TB_ERROR t=2645.000 ns: scoreboard mismatch t=2645.000: DUT(p=1,s=0,tag=127) GOLD(p=0,s=0,tag=126)
+    TB_ERROR t=2650.000 ns: scoreboard mismatch t=2650.000: DUT(p=0,s=0,tag=127) GOLD(p=0,s=0,tag=126)
+    TB_ERROR t=2655.000 ns: consumer: DUP tag src=0 tag=127 -> extra beat from stale ack?
+  checker failures    :
+      [FAIL] simulation verdict — missing SIM_RESULT PASS or TB_ERROR present
+      [FAIL] C3 output shift re-derivation — 1 mismatches
+      [FAIL] Phase F window count — marker=22 py=21 grid=2600..3030
+
+mutant phase_mode=1
+  tb_error_lines      : 4
+  tb_verdict          : SIM_RESULT FAIL phase_mode=1 errors=4 checks=48
+  tb_summary          : TB_SUMMARY phase_mode=1 errors=4 checks=48 acks=8 beats=[s0=158,s1=32,s2=19,s3=16] edges=[276,240,150,259]
+  tb_caught           : 1 (need TB_ERROR + SIM_RESULT FAIL)
+  checker_exit        : 1
+  checker_caught      : 1 (need nonzero)
+  first TB_ERRORs    :
+    TB_ERROR t=2630.000 ns: scoreboard mismatch t=2630.000: DUT(p=1,s=0,tag=157) GOLD(p=0,s=0,tag=156)
+    TB_ERROR t=2630.000 ns: consumer: tag=157 != src count=156 (phantom pulse)
+    TB_ERROR t=2635.000 ns: scoreboard mismatch t=2635.000: DUT(p=0,s=0,tag=157) GOLD(p=0,s=0,tag=156)
+    TB_ERROR t=2640.000 ns: consumer: DUP tag src=0 tag=157 -> extra beat from stale ack?
+  checker failures    :
+      [FAIL] simulation verdict — missing SIM_RESULT PASS or TB_ERROR present
+      [FAIL] C3 output shift re-derivation — 1 mismatches
+      [FAIL] Phase F window count — marker=27 py=26 grid=2590..3015
+
+mutant phase_mode=2
+  tb_error_lines      : 5
+  tb_verdict          : SIM_RESULT FAIL phase_mode=2 errors=5 checks=48
+  tb_summary          : TB_SUMMARY phase_mode=2 errors=5 checks=48 acks=8 beats=[s0=106,s1=24,s2=16,s3=25] edges=[185,178,120,403]
+  tb_caught           : 1 (need TB_ERROR + SIM_RESULT FAIL)
+  checker_exit        : 1
+  checker_caught      : 1 (need nonzero)
+  first TB_ERRORs    :
+    TB_ERROR t=2640.000 ns: scoreboard mismatch t=2640.000: DUT(p=1,s=0,tag=106) GOLD(p=0,s=0,tag=105)
+    TB_ERROR t=2640.000 ns: consumer: tag=106 != src count=105 (phantom pulse)
+    TB_ERROR t=2645.000 ns: scoreboard mismatch t=2645.000: DUT(p=0,s=0,tag=106) GOLD(p=0,s=0,tag=105)
+    TB_ERROR t=2650.000 ns: scoreboard mismatch t=2650.000: DUT(p=0,s=0,tag=106) GOLD(p=0,s=0,tag=105)
+    TB_ERROR t=2655.000 ns: consumer: DUP tag src=0 tag=106 -> extra beat from stale ack?
+  checker failures    :
+      [FAIL] simulation verdict — missing SIM_RESULT PASS or TB_ERROR present
+      [FAIL] C3 output shift re-derivation — 1 mismatches
+      [FAIL] Phase F window count — marker=19 py=18 grid=2595..3025
+
+Mutation testing summary — mutant: clk_source_switch_stale_ack.v
+==================================================
+MUTATION_GATE: PASS — stale-ack extra-beat defect is detected by TB and
+               the independent wave checker in all phase modes.

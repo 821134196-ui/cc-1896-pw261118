@@ -1,0 +1,1020 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.23 (git sha1 7ce5011c24b)
+
+
+-- Executing script file `synth/synth.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/clk_source_switch.v
+Parsing SystemVerilog input from `rtl/clk_source_switch.v' to AST representation.
+Generating RTLIL representation for module `\clk_source_switch'.
+Warning: Replacing memory \dead_cnt with list of registers. See rtl/clk_source_switch.v:124
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \clk_source_switch
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \clk_source_switch
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/clk_source_switch.v:141$76 in module clk_source_switch.
+Marked 2 switch rules as full_case in process $proc$rtl/clk_source_switch.v:119$69 in module clk_source_switch.
+Marked 1 switch rules as full_case in process $proc$rtl/clk_source_switch.v:111$66 in module clk_source_switch.
+Marked 1 switch rules as full_case in process $proc$rtl/clk_source_switch.v:141$62 in module clk_source_switch.
+Marked 2 switch rules as full_case in process $proc$rtl/clk_source_switch.v:119$55 in module clk_source_switch.
+Marked 1 switch rules as full_case in process $proc$rtl/clk_source_switch.v:111$52 in module clk_source_switch.
+Marked 1 switch rules as full_case in process $proc$rtl/clk_source_switch.v:141$48 in module clk_source_switch.
+Marked 2 switch rules as full_case in process $proc$rtl/clk_source_switch.v:119$41 in module clk_source_switch.
+Marked 1 switch rules as full_case in process $proc$rtl/clk_source_switch.v:111$38 in module clk_source_switch.
+Marked 1 switch rules as full_case in process $proc$rtl/clk_source_switch.v:141$34 in module clk_source_switch.
+Marked 2 switch rules as full_case in process $proc$rtl/clk_source_switch.v:119$27 in module clk_source_switch.
+Marked 1 switch rules as full_case in process $proc$rtl/clk_source_switch.v:111$24 in module clk_source_switch.
+Marked 1 switch rules as full_case in process $proc$rtl/clk_source_switch.v:274$12 in module clk_source_switch.
+Marked 5 switch rules as full_case in process $proc$rtl/clk_source_switch.v:168$1 in module clk_source_switch.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 21 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \ctrl_rst_n in `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$76'.
+Found async reset \ctrl_rst_n in `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$69'.
+Found async reset \ctrl_rst_n in `\clk_source_switch.$proc$rtl/clk_source_switch.v:111$66'.
+Found async reset \ctrl_rst_n in `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$62'.
+Found async reset \ctrl_rst_n in `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$55'.
+Found async reset \ctrl_rst_n in `\clk_source_switch.$proc$rtl/clk_source_switch.v:111$52'.
+Found async reset \ctrl_rst_n in `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$48'.
+Found async reset \ctrl_rst_n in `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$41'.
+Found async reset \ctrl_rst_n in `\clk_source_switch.$proc$rtl/clk_source_switch.v:111$38'.
+Found async reset \ctrl_rst_n in `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$34'.
+Found async reset \ctrl_rst_n in `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$27'.
+Found async reset \ctrl_rst_n in `\clk_source_switch.$proc$rtl/clk_source_switch.v:111$24'.
+Found async reset \ctrl_rst_n in `\clk_source_switch.$proc$rtl/clk_source_switch.v:274$12'.
+Found async reset \ctrl_rst_n in `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~19 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$76'.
+     1/1: $0\evt_count_flat[31:24]
+Creating decoders for process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$69'.
+     1/4: $0\g_src_monitor[3].sync2d[0:0]
+     2/4: $0\g_src_monitor[3].sync2[0:0]
+     3/4: $0\g_src_monitor[3].sync1[0:0]
+     4/4: $0\dead_cnt[3][7:0]
+Creating decoders for process `\clk_source_switch.$proc$rtl/clk_source_switch.v:111$66'.
+     1/1: $0\g_src_monitor[3].tog_s[0:0]
+Creating decoders for process `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$62'.
+     1/1: $0\evt_count_flat[23:16]
+Creating decoders for process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$55'.
+     1/4: $0\g_src_monitor[2].sync2d[0:0]
+     2/4: $0\g_src_monitor[2].sync2[0:0]
+     3/4: $0\g_src_monitor[2].sync1[0:0]
+     4/4: $0\dead_cnt[2][7:0]
+Creating decoders for process `\clk_source_switch.$proc$rtl/clk_source_switch.v:111$52'.
+     1/1: $0\g_src_monitor[2].tog_s[0:0]
+Creating decoders for process `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$48'.
+     1/1: $0\evt_count_flat[15:8]
+Creating decoders for process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$41'.
+     1/4: $0\g_src_monitor[1].sync2d[0:0]
+     2/4: $0\g_src_monitor[1].sync2[0:0]
+     3/4: $0\g_src_monitor[1].sync1[0:0]
+     4/4: $0\dead_cnt[1][7:0]
+Creating decoders for process `\clk_source_switch.$proc$rtl/clk_source_switch.v:111$38'.
+     1/1: $0\g_src_monitor[1].tog_s[0:0]
+Creating decoders for process `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$34'.
+     1/1: $0\evt_count_flat[7:0]
+Creating decoders for process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$27'.
+     1/4: $0\g_src_monitor[0].sync2d[0:0]
+     2/4: $0\g_src_monitor[0].sync2[0:0]
+     3/4: $0\g_src_monitor[0].sync1[0:0]
+     4/4: $0\dead_cnt[0][7:0]
+Creating decoders for process `\clk_source_switch.$proc$rtl/clk_source_switch.v:111$24'.
+     1/1: $0\g_src_monitor[0].tog_s[0:0]
+Creating decoders for process `\clk_source_switch.$proc$rtl/clk_source_switch.v:274$12'.
+     1/3: $0\out_src[1:0]
+     2/3: $0\out_pulse[0:0]
+     3/3: $0\out_tag[7:0]
+Creating decoders for process `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+     1/13: $0\sw_fail[0:0]
+     2/13: $0\sw_done[0:0]
+     3/13: $0\sw_ack[0:0]
+     4/13: $0\tgt_ready[0:0]
+     5/13: $0\wait_cnt[8:0]
+     6/13: $0\ack_seq_r[3:0]
+     7/13: $0\target[1:0]
+     8/13: $0\state[1:0]
+     9/13: $0\cur_sel[1:0]
+    10/13: $0\sw_reason[1:0]
+    11/13: $0\sw_result[1:0]
+    12/13: $0\sw_ack_seq[3:0]
+    13/13: $0\sw_busy[0:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\clk_source_switch.\evt_count_flat [31:24]' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$76'.
+  created $adff cell `$procdff$267' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[3].sync1' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$69'.
+  created $adff cell `$procdff$268' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[3].sync2' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$69'.
+  created $adff cell `$procdff$269' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[3].sync2d' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$69'.
+  created $adff cell `$procdff$270' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\dead_cnt[3]' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$69'.
+  created $adff cell `$procdff$271' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[3].tog_s' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:111$66'.
+  created $adff cell `$procdff$272' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\evt_count_flat [23:16]' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$62'.
+  created $adff cell `$procdff$273' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[2].sync1' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$55'.
+  created $adff cell `$procdff$274' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[2].sync2' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$55'.
+  created $adff cell `$procdff$275' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[2].sync2d' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$55'.
+  created $adff cell `$procdff$276' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\dead_cnt[2]' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$55'.
+  created $adff cell `$procdff$277' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[2].tog_s' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:111$52'.
+  created $adff cell `$procdff$278' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\evt_count_flat [15:8]' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$48'.
+  created $adff cell `$procdff$279' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[1].sync1' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$41'.
+  created $adff cell `$procdff$280' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[1].sync2' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$41'.
+  created $adff cell `$procdff$281' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[1].sync2d' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$41'.
+  created $adff cell `$procdff$282' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\dead_cnt[1]' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$41'.
+  created $adff cell `$procdff$283' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[1].tog_s' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:111$38'.
+  created $adff cell `$procdff$284' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\evt_count_flat [7:0]' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$34'.
+  created $adff cell `$procdff$285' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[0].sync1' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$27'.
+  created $adff cell `$procdff$286' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[0].sync2' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$27'.
+  created $adff cell `$procdff$287' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[0].sync2d' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$27'.
+  created $adff cell `$procdff$288' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\dead_cnt[0]' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$27'.
+  created $adff cell `$procdff$289' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\g_src_monitor[0].tog_s' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:111$24'.
+  created $adff cell `$procdff$290' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\out_pulse' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:274$12'.
+  created $adff cell `$procdff$291' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\out_src' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:274$12'.
+  created $adff cell `$procdff$292' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\out_tag' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:274$12'.
+  created $adff cell `$procdff$293' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\sw_busy' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+  created $adff cell `$procdff$294' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\sw_ack' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+  created $adff cell `$procdff$295' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\sw_ack_seq' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+  created $adff cell `$procdff$296' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\sw_result' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+  created $adff cell `$procdff$297' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\sw_reason' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+  created $adff cell `$procdff$298' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\sw_done' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+  created $adff cell `$procdff$299' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\sw_fail' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+  created $adff cell `$procdff$300' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\cur_sel' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+  created $adff cell `$procdff$301' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\state' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+  created $adff cell `$procdff$302' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\target' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+  created $adff cell `$procdff$303' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\ack_seq_r' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+  created $adff cell `$procdff$304' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\wait_cnt' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+  created $adff cell `$procdff$305' with positive edge clock and negative level reset.
+Creating register for signal `\clk_source_switch.\tgt_ready' using process `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+  created $adff cell `$procdff$306' with positive edge clock and negative level reset.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$76'.
+Removing empty process `clk_source_switch.$proc$rtl/clk_source_switch.v:141$76'.
+Found and cleaned up 2 empty switches in `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$69'.
+Removing empty process `clk_source_switch.$proc$rtl/clk_source_switch.v:119$69'.
+Removing empty process `clk_source_switch.$proc$rtl/clk_source_switch.v:111$66'.
+Found and cleaned up 1 empty switch in `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$62'.
+Removing empty process `clk_source_switch.$proc$rtl/clk_source_switch.v:141$62'.
+Found and cleaned up 2 empty switches in `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$55'.
+Removing empty process `clk_source_switch.$proc$rtl/clk_source_switch.v:119$55'.
+Removing empty process `clk_source_switch.$proc$rtl/clk_source_switch.v:111$52'.
+Found and cleaned up 1 empty switch in `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$48'.
+Removing empty process `clk_source_switch.$proc$rtl/clk_source_switch.v:141$48'.
+Found and cleaned up 2 empty switches in `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$41'.
+Removing empty process `clk_source_switch.$proc$rtl/clk_source_switch.v:119$41'.
+Removing empty process `clk_source_switch.$proc$rtl/clk_source_switch.v:111$38'.
+Found and cleaned up 1 empty switch in `\clk_source_switch.$proc$rtl/clk_source_switch.v:141$34'.
+Removing empty process `clk_source_switch.$proc$rtl/clk_source_switch.v:141$34'.
+Found and cleaned up 2 empty switches in `\clk_source_switch.$proc$rtl/clk_source_switch.v:119$27'.
+Removing empty process `clk_source_switch.$proc$rtl/clk_source_switch.v:119$27'.
+Removing empty process `clk_source_switch.$proc$rtl/clk_source_switch.v:111$24'.
+Found and cleaned up 1 empty switch in `\clk_source_switch.$proc$rtl/clk_source_switch.v:274$12'.
+Removing empty process `clk_source_switch.$proc$rtl/clk_source_switch.v:274$12'.
+Found and cleaned up 6 empty switches in `\clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+Removing empty process `clk_source_switch.$proc$rtl/clk_source_switch.v:168$1'.
+Cleaned up 19 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+<suppressed ~17 debug messages>
+
+2.3. Executing FLATTEN pass (flatten design).
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+<suppressed ~3 debug messages>
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+Removed 15 unused cells and 117 unused wires.
+<suppressed ~17 debug messages>
+
+2.6. Executing CHECK pass (checking for obvious problems).
+Checking module clk_source_switch...
+Found and reported 0 problems.
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+<suppressed ~93 debug messages>
+Removed a total of 31 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \clk_source_switch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \clk_source_switch.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+Removed 0 unused cells and 32 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+
+2.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \clk_source_switch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+2.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \clk_source_switch.
+Performed a total of 0 changes.
+
+2.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+Removed a total of 0 cells.
+
+2.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+
+2.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+
+2.7.16. Finished OPT passes. (There is nothing left to do.)
+
+2.8. Executing FSM pass (extract and optimize FSM).
+
+2.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking clk_source_switch.state as FSM state register:
+    Circuit seems to be self-resetting.
+Not marking clk_source_switch.sw_reason as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+Not marking clk_source_switch.sw_result as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+
+2.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+
+2.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+Removed a total of 0 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \clk_source_switch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \clk_source_switch.
+Performed a total of 0 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+Removed a total of 0 cells.
+
+2.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$306 ($adff) from module clk_source_switch (D = $0\tgt_ready[0:0], Q = \tgt_ready).
+Adding EN signal on $procdff$305 ($adff) from module clk_source_switch (D = $0\wait_cnt[8:0], Q = \wait_cnt).
+Adding EN signal on $procdff$304 ($adff) from module clk_source_switch (D = \sw_seq, Q = \ack_seq_r).
+Adding EN signal on $procdff$303 ($adff) from module clk_source_switch (D = \sw_sel, Q = \target).
+Adding EN signal on $procdff$302 ($adff) from module clk_source_switch (D = $0\state[1:0], Q = \state).
+Adding EN signal on $procdff$301 ($adff) from module clk_source_switch (D = \target, Q = \cur_sel).
+Adding EN signal on $procdff$298 ($adff) from module clk_source_switch (D = $procmux$224_Y, Q = \sw_reason).
+Adding EN signal on $procdff$297 ($adff) from module clk_source_switch (D = $procmux$236_Y, Q = \sw_result).
+Adding EN signal on $procdff$296 ($adff) from module clk_source_switch (D = $procmux$248_Y, Q = \sw_ack_seq).
+Adding EN signal on $procdff$294 ($adff) from module clk_source_switch (D = $0\sw_busy[0:0], Q = \sw_busy).
+Adding EN signal on $procdff$293 ($adff) from module clk_source_switch (D = $add$rtl/clk_source_switch.v:283$23_Y, Q = \out_tag).
+Adding EN signal on $procdff$289 ($adff) from module clk_source_switch (D = $0\dead_cnt[0][7:0], Q = \dead_cnt[0]).
+Adding EN signal on $procdff$285 ($adff) from module clk_source_switch (D = $add$rtl/clk_source_switch.v:146$37_Y, Q = \evt_count_flat [7:0]).
+Adding EN signal on $procdff$283 ($adff) from module clk_source_switch (D = $0\dead_cnt[1][7:0], Q = \dead_cnt[1]).
+Adding EN signal on $procdff$279 ($adff) from module clk_source_switch (D = $add$rtl/clk_source_switch.v:146$51_Y, Q = \evt_count_flat [15:8]).
+Adding EN signal on $procdff$277 ($adff) from module clk_source_switch (D = $0\dead_cnt[2][7:0], Q = \dead_cnt[2]).
+Adding EN signal on $procdff$273 ($adff) from module clk_source_switch (D = $add$rtl/clk_source_switch.v:146$65_Y, Q = \evt_count_flat [23:16]).
+Adding EN signal on $procdff$271 ($adff) from module clk_source_switch (D = $0\dead_cnt[3][7:0], Q = \dead_cnt[3]).
+Adding EN signal on $procdff$267 ($adff) from module clk_source_switch (D = $add$rtl/clk_source_switch.v:146$79_Y, Q = \evt_count_flat [31:24]).
+
+2.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+Removed 16 unused cells and 16 unused wires.
+<suppressed ~17 debug messages>
+
+2.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+<suppressed ~5 debug messages>
+
+2.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \clk_source_switch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+2.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \clk_source_switch.
+Performed a total of 0 changes.
+
+2.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
+
+2.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+
+2.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \clk_source_switch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+2.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \clk_source_switch.
+Performed a total of 0 changes.
+
+2.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+Removed a total of 0 cells.
+
+2.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+
+2.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+
+2.9.23. Finished OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 9) from port B of cell clk_source_switch.$ge$rtl/clk_source_switch.v:221$6 ($ge).
+Removed top 7 bits (of 9) from port B of cell clk_source_switch.$ge$rtl/clk_source_switch.v:234$9 ($ge).
+Removed top 8 bits (of 9) from port B of cell clk_source_switch.$add$rtl/clk_source_switch.v:252$11 ($add).
+Removed top 26 bits (of 32) from port B of cell clk_source_switch.$shiftx$rtl/clk_source_switch.v:0$22 ($shiftx).
+Removed top 2 bits (of 8) from port B of cell clk_source_switch.$lt$rtl/clk_source_switch.v:131$30 ($lt).
+Removed top 7 bits (of 8) from port B of cell clk_source_switch.$add$rtl/clk_source_switch.v:132$31 ($add).
+Removed top 2 bits (of 8) from port B of cell clk_source_switch.$lt$rtl/clk_source_switch.v:131$44 ($lt).
+Removed top 7 bits (of 8) from port B of cell clk_source_switch.$add$rtl/clk_source_switch.v:132$45 ($add).
+Removed top 2 bits (of 8) from port B of cell clk_source_switch.$lt$rtl/clk_source_switch.v:131$58 ($lt).
+Removed top 7 bits (of 8) from port B of cell clk_source_switch.$add$rtl/clk_source_switch.v:132$59 ($add).
+Removed top 2 bits (of 8) from port B of cell clk_source_switch.$lt$rtl/clk_source_switch.v:131$72 ($lt).
+Removed top 1 bits (of 5) from port B of cell clk_source_switch.$auto$opt_dff.cc:195:make_patterns_logic$311 ($ne).
+Removed top 7 bits (of 8) from port B of cell clk_source_switch.$add$rtl/clk_source_switch.v:132$73 ($add).
+Removed top 2 bits (of 3) from port B of cell clk_source_switch.$auto$opt_dff.cc:195:make_patterns_logic$339 ($ne).
+Removed top 1 bits (of 2) from port B of cell clk_source_switch.$procmux$120_CMP0 ($eq).
+
+2.11. Executing PEEPOPT pass (run peephole optimizers).
+
+2.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+
+2.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module clk_source_switch:
+  creating $macc model for $add$rtl/clk_source_switch.v:132$31 ($add).
+  creating $macc model for $add$rtl/clk_source_switch.v:132$45 ($add).
+  creating $macc model for $add$rtl/clk_source_switch.v:132$59 ($add).
+  creating $macc model for $add$rtl/clk_source_switch.v:132$73 ($add).
+  creating $macc model for $add$rtl/clk_source_switch.v:146$37 ($add).
+  creating $macc model for $add$rtl/clk_source_switch.v:146$51 ($add).
+  creating $macc model for $add$rtl/clk_source_switch.v:146$65 ($add).
+  creating $macc model for $add$rtl/clk_source_switch.v:146$79 ($add).
+  creating $macc model for $add$rtl/clk_source_switch.v:252$11 ($add).
+  creating $macc model for $add$rtl/clk_source_switch.v:283$23 ($add).
+  creating $alu model for $macc $add$rtl/clk_source_switch.v:283$23.
+  creating $alu model for $macc $add$rtl/clk_source_switch.v:252$11.
+  creating $alu model for $macc $add$rtl/clk_source_switch.v:146$79.
+  creating $alu model for $macc $add$rtl/clk_source_switch.v:146$65.
+  creating $alu model for $macc $add$rtl/clk_source_switch.v:146$51.
+  creating $alu model for $macc $add$rtl/clk_source_switch.v:146$37.
+  creating $alu model for $macc $add$rtl/clk_source_switch.v:132$73.
+  creating $alu model for $macc $add$rtl/clk_source_switch.v:132$59.
+  creating $alu model for $macc $add$rtl/clk_source_switch.v:132$45.
+  creating $alu model for $macc $add$rtl/clk_source_switch.v:132$31.
+  creating $alu model for $ge$rtl/clk_source_switch.v:221$6 ($ge): new $alu
+  creating $alu model for $ge$rtl/clk_source_switch.v:234$9 ($ge): new $alu
+  creating $alu model for $lt$rtl/clk_source_switch.v:131$30 ($lt): new $alu
+  creating $alu model for $lt$rtl/clk_source_switch.v:131$44 ($lt): new $alu
+  creating $alu model for $lt$rtl/clk_source_switch.v:131$58 ($lt): new $alu
+  creating $alu model for $lt$rtl/clk_source_switch.v:131$72 ($lt): new $alu
+  creating $alu cell for $lt$rtl/clk_source_switch.v:131$72: $auto$alumacc.cc:485:replace_alu$378
+  creating $alu cell for $lt$rtl/clk_source_switch.v:131$58: $auto$alumacc.cc:485:replace_alu$389
+  creating $alu cell for $lt$rtl/clk_source_switch.v:131$44: $auto$alumacc.cc:485:replace_alu$400
+  creating $alu cell for $lt$rtl/clk_source_switch.v:131$30: $auto$alumacc.cc:485:replace_alu$411
+  creating $alu cell for $ge$rtl/clk_source_switch.v:234$9: $auto$alumacc.cc:485:replace_alu$422
+  creating $alu cell for $ge$rtl/clk_source_switch.v:221$6: $auto$alumacc.cc:485:replace_alu$431
+  creating $alu cell for $add$rtl/clk_source_switch.v:132$31: $auto$alumacc.cc:485:replace_alu$440
+  creating $alu cell for $add$rtl/clk_source_switch.v:132$45: $auto$alumacc.cc:485:replace_alu$443
+  creating $alu cell for $add$rtl/clk_source_switch.v:132$59: $auto$alumacc.cc:485:replace_alu$446
+  creating $alu cell for $add$rtl/clk_source_switch.v:132$73: $auto$alumacc.cc:485:replace_alu$449
+  creating $alu cell for $add$rtl/clk_source_switch.v:146$37: $auto$alumacc.cc:485:replace_alu$452
+  creating $alu cell for $add$rtl/clk_source_switch.v:146$51: $auto$alumacc.cc:485:replace_alu$455
+  creating $alu cell for $add$rtl/clk_source_switch.v:146$65: $auto$alumacc.cc:485:replace_alu$458
+  creating $alu cell for $add$rtl/clk_source_switch.v:146$79: $auto$alumacc.cc:485:replace_alu$461
+  creating $alu cell for $add$rtl/clk_source_switch.v:252$11: $auto$alumacc.cc:485:replace_alu$464
+  creating $alu cell for $add$rtl/clk_source_switch.v:283$23: $auto$alumacc.cc:485:replace_alu$467
+  created 16 $alu and 0 $macc cells.
+
+2.14. Executing SHARE pass (SAT-based resource sharing).
+
+2.15. Executing OPT pass (performing simple optimizations).
+
+2.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+<suppressed ~4 debug messages>
+
+2.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+Removed a total of 0 cells.
+
+2.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \clk_source_switch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+2.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \clk_source_switch.
+Performed a total of 0 changes.
+
+2.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+Removed a total of 0 cells.
+
+2.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+2.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+
+2.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \clk_source_switch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+2.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \clk_source_switch.
+Performed a total of 0 changes.
+
+2.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+Removed a total of 0 cells.
+
+2.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+
+2.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+
+2.15.16. Finished OPT passes. (There is nothing left to do.)
+
+2.16. Executing MEMORY pass.
+
+2.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+
+2.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+
+2.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+
+2.18. Executing OPT pass (performing simple optimizations).
+
+2.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+<suppressed ~28 debug messages>
+
+2.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+Removed a total of 0 cells.
+
+2.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+Removed 0 unused cells and 21 unused wires.
+<suppressed ~1 debug messages>
+
+2.18.5. Finished fast OPT passes.
+
+2.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.20. Executing OPT pass (performing simple optimizations).
+
+2.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+<suppressed ~2 debug messages>
+
+2.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+Removed a total of 0 cells.
+
+2.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \clk_source_switch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+2.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \clk_source_switch.
+    New ctrl vector for $pmux cell $procmux$172: $procmux$120_CMP
+    Consolidated identical input bits for $pmux cell $procmux$199:
+      Old ports: A=2'00, B=4'0100, Y=$0\state[1:0]
+      New ports: A=1'0, B=2'10, Y=$0\state[1:0] [0]
+      New connections: $0\state[1:0] [1] = 1'0
+    New ctrl vector for $pmux cell $procmux$199: $procmux$161_CMP
+    Consolidated identical input bits for $mux cell $procmux$221:
+      Old ports: A=2'00, B=2'10, Y=$procmux$221_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$221_Y [1]
+      New connections: $procmux$221_Y [0] = 1'0
+    New ctrl vector for $pmux cell $procmux$262: $procmux$161_CMP
+  Optimizing cells in module \clk_source_switch.
+Performed a total of 5 changes.
+
+2.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+Removed a total of 0 cells.
+
+2.20.6. Executing OPT_SHARE pass.
+
+2.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+
+2.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+<suppressed ~3 debug messages>
+
+2.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \clk_source_switch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+2.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \clk_source_switch.
+Performed a total of 0 changes.
+
+2.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+Removed a total of 0 cells.
+
+2.20.14. Executing OPT_SHARE pass.
+
+2.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$325 ($adffe) from module clk_source_switch.
+
+2.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+2.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+<suppressed ~4 debug messages>
+
+2.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \clk_source_switch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+2.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \clk_source_switch.
+Performed a total of 0 changes.
+
+2.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+Removed a total of 0 cells.
+
+2.20.22. Executing OPT_SHARE pass.
+
+2.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+2.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+
+2.20.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.20.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \clk_source_switch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+2.20.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \clk_source_switch.
+Performed a total of 0 changes.
+
+2.20.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+Removed a total of 0 cells.
+
+2.20.30. Executing OPT_SHARE pass.
+
+2.20.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.20.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+
+2.20.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+
+2.20.34. Finished OPT passes. (There is nothing left to do.)
+
+2.21. Executing TECHMAP pass (map to technology primitives).
+
+2.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+2.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$constmap:1ef046be63c9541309f2f19c4ef998a798f64488$paramod$7fe1424d9d826b3a6286885bc851fafa5143be2b\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$150d098cb9cca1819459bc5073194c8c53d2862d\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$78464f9f65d57061f7490f3fe5dd257e4a61e2b7\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$constmap:37b3cc4e06391b7a7ef418215dc52e2abb59f048$paramod$282e2f6c0b1116d84b8f8102ddacd7ff760b6794\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$5a51f938fa54bf7015d956f06feadaa94e2be5b1\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$53700bbee849b2010ad0b60a61ccd204a10e24ca\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1397 debug messages>
+
+2.22. Executing OPT pass (performing simple optimizations).
+
+2.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+<suppressed ~768 debug messages>
+
+2.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+<suppressed ~351 debug messages>
+Removed a total of 117 cells.
+
+2.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+Removed 195 unused cells and 790 unused wires.
+<suppressed ~196 debug messages>
+
+2.22.5. Finished fast OPT passes.
+
+2.23. Executing ABC pass (technology mapping using ABC).
+
+2.23.1. Extracting gate netlist of module `\clk_source_switch' to `<abc-temp-dir>/input.blif'..
+Extracted 427 gates and 522 wires to a netlist network with 93 inputs and 114 outputs.
+
+2.23.1.1. Executing ABC.
+Running ABC command: "berkeley-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.23.1.2. Re-integrating ABC results.
+ABC RESULTS:             ORNOT cells:        9
+ABC RESULTS:               NOT cells:       22
+ABC RESULTS:              XNOR cells:       14
+ABC RESULTS:              NAND cells:       37
+ABC RESULTS:               AND cells:       32
+ABC RESULTS:               XOR cells:       61
+ABC RESULTS:               MUX cells:       33
+ABC RESULTS:               NOR cells:       16
+ABC RESULTS:                OR cells:       74
+ABC RESULTS:            ANDNOT cells:       74
+ABC RESULTS:        internal signals:      315
+ABC RESULTS:           input signals:       93
+ABC RESULTS:          output signals:      114
+Removing temp directory.
+
+2.24. Executing OPT pass (performing simple optimizations).
+
+2.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module clk_source_switch.
+<suppressed ~13 debug messages>
+
+2.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\clk_source_switch'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \clk_source_switch..
+Removed 3 unused cells and 328 unused wires.
+<suppressed ~4 debug messages>
+
+2.24.5. Finished fast OPT passes.
+
+2.25. Executing HIERARCHY pass (managing design hierarchy).
+
+2.25.1. Analyzing design hierarchy..
+Top module:  \clk_source_switch
+
+2.25.2. Analyzing design hierarchy..
+Top module:  \clk_source_switch
+Removed 0 unused modules.
+
+2.26. Printing statistics.
+
+=== clk_source_switch ===
+
+   Number of wires:                340
+   Number of wire bits:            546
+   Number of public wires:          46
+   Number of public wire bits:     145
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                490
+     $_ANDNOT_                      74
+     $_AND_                         31
+     $_DFFE_PN0P_                   92
+     $_DFFE_PN1P_                    8
+     $_DFF_PN0_                     22
+     $_MUX_                         33
+     $_NAND_                        37
+     $_NOR_                         16
+     $_NOT_                         19
+     $_ORNOT_                        9
+     $_OR_                          74
+     $_XNOR_                        14
+     $_XOR_                         61
+
+2.27. Executing CHECK pass (checking for obvious problems).
+Checking module clk_source_switch...
+Found and reported 0 problems.
+
+3. Executing CHECK pass (checking for obvious problems).
+Checking module clk_source_switch...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== clk_source_switch ===
+
+   Number of wires:                340
+   Number of wire bits:            546
+   Number of public wires:          46
+   Number of public wire bits:     145
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                490
+     $_ANDNOT_                      74
+     $_AND_                         31
+     $_DFFE_PN0P_                   92
+     $_DFFE_PN1P_                    8
+     $_DFF_PN0_                     22
+     $_MUX_                         33
+     $_NAND_                        37
+     $_NOR_                         16
+     $_NOT_                         19
+     $_ORNOT_                        9
+     $_OR_                          74
+     $_XNOR_                        14
+     $_XOR_                         61
+
+5. Executing Verilog backend.
+
+5.1. Executing BMUXMAP pass.
+
+5.2. Executing DEMUXMAP pass.
+Dumping module `\clk_source_switch'.
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: e6ce937adb, CPU: user 0.36s system 0.02s, MEM: 23.26 MB peak
+Yosys 0.23 (git sha1 7ce5011c24b)
+Time spent: 25% 28x opt_expr (0 sec), 13% 22x opt_clean (0 sec), ...

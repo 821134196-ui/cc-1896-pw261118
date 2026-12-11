@@ -1,0 +1,37 @@
+VCD info: dumpfile waves/tb_phase2.vcd opened for output.
+MARK  t=0.000 ns  SIM_START phase_mode=2 ctrl=5ns periods=[20/15/13/18] variants
+MARK  t=120.000 ns  RESET_RELEASE
+MARK  t=343.500 ns  BRINGUP_DONE s0_beats=9 edges0=15
+MARK  t=343.500 ns  PHASE_A_S0_BASE_BEGIN
+MARK  t=743.500 ns  PHASE_A_S0_BASE_END beats0=26
+MARK  t=743.500 ns  PHASE_B_SW_TO_S1_REQ
+MARK  t=768.500 ns  ACK seq=1 res=1 reason=0 done=1 fail=0 cur=1
+MARK  t=768.500 ns  PHASE_B_SW_TO_S1_ACK res=1
+MARK  t=1068.500 ns  PHASE_C_SW_TO_S3_REQ
+MARK  t=1093.500 ns  ACK seq=2 res=1 reason=0 done=1 fail=0 cur=3
+MARK  t=1093.500 ns  PHASE_C_SW_TO_S3_ACK
+MARK  t=1343.500 ns  PHASE_D_SW_TO_S2_REQ
+MARK  t=1368.500 ns  ACK seq=3 res=1 reason=0 done=1 fail=0 cur=2
+MARK  t=1368.500 ns  PHASE_D_SW_TO_S2_ACK
+MARK  t=1568.500 ns  PHASE_D2_BACK_TO_S0_REQ
+MARK  t=1598.500 ns  PHASE_D2_BACK_TO_S0_ACK
+MARK  t=1598.500 ns  ACK seq=4 res=1 reason=0 done=1 fail=0 cur=0
+MARK  t=1798.500 ns  PHASE_E_STOP_NEW_SRC_S2
+MARK  t=1798.500 ns  STOP_SRC 2 (generator exit after current half-cycle)
+MARK  t=2108.500 ns  PHASE_E_REQ_TO_DEAD_S2 seq=10
+MARK  t=2123.500 ns  ACK seq=10 res=2 reason=1 done=0 fail=1 cur=0
+MARK  t=2123.500 ns  PHASE_E_INCOMPLETE_ACK seq=10 res=2 reason=1 s0_beats=48
+MARK  t=2423.500 ns  PHASE_E_CONTINUE_END s0_total=61 window_delta=26
+MARK  t=2423.500 ns  PHASE_F_PAUSE_ON
+MARK  t=2593.500 ns  PHASE_F_PAUSE_OFF
+MARK  t=2598.500 ns  PHASE_F_RESELECT_OLD_S0_REQ seq=11 (stale ack from seq=10 must not add a beat)
+MARK  t=2628.500 ns  ACK seq=11 res=1 reason=0 done=1 fail=0 cur=0
+MARK  t=3028.500 ns  PHASE_F_END s0_delta=18 tag_dups_checked_by_monitor
+MARK  t=3228.500 ns  PHASE_G_SW_TO_S1_REQ seq=12
+MARK  t=3253.500 ns  ACK seq=12 res=1 reason=0 done=1 fail=0 cur=1
+MARK  t=3373.500 ns  STOP_SRC 1 (generator exit after current half-cycle)
+MARK  t=4003.500 ns  PHASE_G_SW_BACK_TO_S0_REQ seq=13
+MARK  t=4028.500 ns  ACK seq=13 res=1 reason=0 done=1 fail=0 cur=0
+MARK  t=4328.500 ns  PHASE_G_END total_beats s0=101 s1=24 s2=16 s3=25
+TB_SUMMARY phase_mode=2 errors=0 checks=48 acks=8 beats=[s0=105,s1=24,s2=16,s3=25] edges=[185,178,120,403]
+SIM_RESULT PASS phase_mode=2 checks=48

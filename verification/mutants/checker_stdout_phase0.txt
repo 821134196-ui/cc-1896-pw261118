@@ -1,0 +1,6 @@
+[check_wave] mode=0 checks=17 failures=3 -> /workspace/verification/mutants/mut_wave_check_phase0.txt
+  FAIL simulation verdict: missing SIM_RESULT PASS or TB_ERROR present
+  FAIL C3 output shift re-derivation: 1 mismatches
+  FAIL Phase F window count: marker=22 py=21 grid=2600..3030
+========================================================================
+WAVE_CHECK RESULT FAIL modes=[0]

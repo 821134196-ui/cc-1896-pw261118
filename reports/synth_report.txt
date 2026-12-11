@@ -1,0 +1,63 @@
+clk_source_switch synthesis / latch-free report
+==================================================
+date_utc      : 2026-12-11T04:18:23Z
+tool          : Yosys 0.23 (git sha1 7ce5011c24b)
+script        : synth/synth.ys
+rtl           : rtl/clk_source_switch.v
+netlist       : reports/clk_source_switch_synth.v (1113 lines, 40455 bytes)
+
+--- Yosys stat (cell usage) ---
+=== clk_source_switch ===
+
+   Number of wires:                340
+   Number of wire bits:            546
+   Number of public wires:          46
+   Number of public wire bits:     145
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                490
+     $_ANDNOT_                      74
+     $_AND_                         31
+     $_DFFE_PN0P_                   92
+     $_DFFE_PN1P_                    8
+     $_DFF_PN0_                     22
+     $_MUX_                         33
+     $_NAND_                        37
+     $_NOR_                         16
+     $_NOT_                         19
+     $_ORNOT_                        9
+     $_OR_                          74
+     $_XNOR_                        14
+     $_XOR_                         61
+
+2.27. Executing CHECK pass (checking for obvious problems).
+Checking module clk_source_switch...
+Found and reported 0 problems.
+
+3. Executing CHECK pass (checking for obvious problems).
+Checking module clk_source_switch...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== clk_source_switch ===
+
+   Number of wires:                340
+   Number of wire bits:            546
+   Number of public wires:          46
+   Number of public wire bits:     145
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                490
+     $_ANDNOT_                      74
+
+--- latch evidence ---
+DLATCH cell occurrences in netlist : 0
+real latch warnings in log        : 0 (PROC_DLATCH pass banner excluded)
+non-edge-sensitive always in netlist: 0
+sequential DFF cells in stat       : 122
+edge-sensitive always blocks in netlist: 122
+
+LATCH_FREE_VERDICT: PASS (no $_DLATCH cell, no latch warning, no non-clock always)

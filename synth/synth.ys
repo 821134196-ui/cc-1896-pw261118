@@ -1,0 +1,18 @@
+# =============================================================================
+# synth/synth.ys —— clk_source_switch 模块级综合脚本(Yosys 0.23)
+# 从仓库根目录运行: yosys -s synth/synth.ys
+# 目标: 证明模块可综合、无锁存器推断，并产出门级网表与资源统计
+# =============================================================================
+read_verilog -sv rtl/clk_source_switch.v
+
+# 顶层就是待交付模块; -flatten 便于在网表中直接检查单元类型
+synth -top clk_source_switch -flatten
+
+# 完整性检查(未驱动/多驱动/悬空等)
+check
+
+# 资源/单元统计(写入日志，由 run_synth.sh 提取)
+stat
+
+# 写出综合后网表(供 $_DLATCH 结构检查与门级仿真复用)
+write_verilog -noattr reports/clk_source_switch_synth.v

@@ -1,0 +1,35 @@
+time_ns,msg
+0.000,SIM_START phase_mode=1 ctrl=5ns periods=[20/15/13/18] variants
+120.000,RESET_RELEASE
+343.500,BRINGUP_DONE s0_beats=13 edges0=22
+343.500,PHASE_A_S0_BASE_BEGIN
+743.500,PHASE_A_S0_BASE_END beats0=38
+743.500,PHASE_B_SW_TO_S1_REQ
+768.500,ACK seq=1 res=1 reason=0 done=1 fail=0 cur=1
+768.500,PHASE_B_SW_TO_S1_ACK res=1
+1068.500,PHASE_C_SW_TO_S3_REQ
+1093.500,ACK seq=2 res=1 reason=0 done=1 fail=0 cur=3
+1093.500,PHASE_C_SW_TO_S3_ACK
+1343.500,PHASE_D_SW_TO_S2_REQ
+1368.500,ACK seq=3 res=1 reason=0 done=1 fail=0 cur=2
+1368.500,PHASE_D_SW_TO_S2_ACK
+1568.500,PHASE_D2_BACK_TO_S0_REQ
+1593.500,ACK seq=4 res=1 reason=0 done=1 fail=0 cur=0
+1593.500,PHASE_D2_BACK_TO_S0_ACK
+1793.500,PHASE_E_STOP_NEW_SRC_S2
+1793.500,STOP_SRC 2 (generator exit after current half-cycle)
+2103.500,PHASE_E_REQ_TO_DEAD_S2 seq=10
+2118.500,ACK seq=10 res=2 reason=1 done=0 fail=1 cur=0
+2118.500,PHASE_E_INCOMPLETE_ACK seq=10 res=2 reason=1 s0_beats=73
+2418.500,PHASE_E_CONTINUE_END s0_total=92 window_delta=39
+2418.500,PHASE_F_PAUSE_ON
+2588.500,PHASE_F_PAUSE_OFF
+2593.500,PHASE_F_RESELECT_OLD_S0_REQ seq=11 (stale ack from seq=10 must not add a beat)
+2618.500,ACK seq=11 res=1 reason=0 done=1 fail=0 cur=0
+3018.500,PHASE_F_END s0_delta=26 tag_dups_checked_by_monitor
+3218.500,PHASE_G_SW_TO_S1_REQ seq=12
+3243.500,ACK seq=12 res=1 reason=0 done=1 fail=0 cur=1
+3363.500,STOP_SRC 1 (generator exit after current half-cycle)
+3983.500,PHASE_G_SW_BACK_TO_S0_REQ seq=13
+4008.500,ACK seq=13 res=1 reason=0 done=1 fail=0 cur=0
+4308.500,PHASE_G_END total_beats s0=151 s1=32 s2=19 s3=16

@@ -1,0 +1,41 @@
+Independent wave/trace check — phase_mode=2
+========================================================================
+
+== C1 simulation log gate ==
+  [FAIL] simulation verdict — missing SIM_RESULT PASS or TB_ERROR present
+
+== C2/C3/C4 trace re-derivation (one-row shift rule) ==
+    OP shift mismatch in=528->out=529: got 1 exp 0 (evt=0000 cur=0 pause=0)
+  [PASS] C2 per-source event counters re-derived from evt mask — 886 rows, final model cnt=[180, 172, 112, 391]
+  [FAIL] C3 output shift re-derivation — 1 mismatches
+  [PASS] C4 tags nonzero, unique per source, equal source cycle index — tag counts per src=[105, 24, 16, 25]
+
+== C5 beat counts vs TB_SUMMARY ==
+    (TB summary unavailable; py beats=[105, 24, 16, 25])
+
+== C6 ack transaction history ==
+  [PASS] exact 8-ack ordered history (seq/res) — [(1, 1), (2, 1), (3, 1), (4, 1), (10, 2), (11, 1), (12, 1), (13, 1)]
+  [PASS] exactly 8 trace rows sample sw_ack=1 (strict single-cycle)
+  [PASS] ACK marker time aligned to single-cycle ack trace row — marker_t+4ns == ack-high row t for all 8
+
+== C7 pause gating ==
+  [PASS] no output beat is registered while pause=1 — pause asserted on trace cycles 486..519 (t=2427.500..2592.500 ns)
+
+== C8 Phase E/F window count reconciliation ==
+  [PASS] Phase E old-S0 output preserved across dead-target failure — marker window_delta=26 == independent count 26 (negedge grid 1795..2420)
+  [FAIL] Phase F window count — marker=19 py=18 grid=2595..3025
+
+== C9 non-disruptive failure (cur_sel holds old source) ==
+  [PASS] cur_sel==0 throughout stop->dead-request->INCOMPLETE ack window
+  [PASS] seq=10 terminal status INCOMPLETE/DEAD with sw_fail pulse
+
+== C10 multi-phase source clocks and stop semantics ==
+  [PASS] all four source periods match phase table — [24.0, 19.0, 15.0, 11.0]
+  [PASS] all four source phase offsets match phase table — [0.5, 8.0, 12.0, 4.0]
+  [PASS] source S2 has no rising edge after 2 marker t=1798.5 (stop takes effect)
+  [PASS] source S1 has no rising edge after 1 marker t=3373.5 (stop takes effect)
+
+== C11 waveform artifact ==
+  [PASS] VCD waveform present — 167993 bytes
+========================================================================
+checks=17 failures=3 verdict=FAIL

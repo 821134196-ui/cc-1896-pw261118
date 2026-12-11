@@ -1,0 +1,259 @@
+
+##############################################################################
+# STAGE: 1/4 simulation + independent wave check
+# CMD  : sim/run_sim.sh
+##############################################################################
+[run_sim] iverilog compile: tb/tb_clk_source_switch.v + rtl/clk_source_switch.v
+[run_sim] === phase_mode=0 ===
+[run_sim] vvp_rc=0 TB_SUMMARY phase_mode=0 errors=0 checks=48 acks=8 beats=[s0=126,s1=31,s2=18,s3=15] edges=[222,226,139,246]
+[run_sim] SIM_RESULT PASS phase_mode=0 checks=48
+[run_sim] === phase_mode=1 ===
+[run_sim] vvp_rc=0 TB_SUMMARY phase_mode=1 errors=0 checks=48 acks=8 beats=[s0=157,s1=32,s2=19,s3=16] edges=[276,240,150,259]
+[run_sim] SIM_RESULT PASS phase_mode=1 checks=48
+[run_sim] === phase_mode=2 ===
+[run_sim] vvp_rc=0 TB_SUMMARY phase_mode=2 errors=0 checks=48 acks=8 beats=[s0=105,s1=24,s2=16,s3=25] edges=[185,178,120,403]
+[run_sim] SIM_RESULT PASS phase_mode=2 checks=48
+[run_sim] === independent Python wave checker ===
+[check_wave] mode=0 checks=18 failures=0 -> /workspace/reports/wave_check_phase0.txt
+[check_wave] mode=1 checks=18 failures=0 -> /workspace/reports/wave_check_phase1.txt
+[check_wave] mode=2 checks=18 failures=0 -> /workspace/reports/wave_check_phase2.txt
+========================================================================
+WAVE_CHECK RESULT PASS modes=[0, 1, 2]
+[run_sim] OVERALL PASS: modes=0 1 2, TB self-checks + independent checker green
+[run_all] stage '1/4 simulation + independent wave check' exit=0
+
+##############################################################################
+# STAGE: 2/4 Yosys synthesis latch-free gate
+# CMD  : synth/run_synth.sh
+##############################################################################
+[run_synth] Yosys 0.23 (git sha1 7ce5011c24b)
+clk_source_switch synthesis / latch-free report
+==================================================
+date_utc      : 2026-12-11T04:18:23Z
+tool          : Yosys 0.23 (git sha1 7ce5011c24b)
+script        : synth/synth.ys
+rtl           : rtl/clk_source_switch.v
+netlist       : reports/clk_source_switch_synth.v (1113 lines, 40455 bytes)
+
+--- Yosys stat (cell usage) ---
+=== clk_source_switch ===
+
+   Number of wires:                340
+   Number of wire bits:            546
+   Number of public wires:          46
+   Number of public wire bits:     145
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                490
+     $_ANDNOT_                      74
+     $_AND_                         31
+     $_DFFE_PN0P_                   92
+     $_DFFE_PN1P_                    8
+     $_DFF_PN0_                     22
+     $_MUX_                         33
+     $_NAND_                        37
+     $_NOR_                         16
+     $_NOT_                         19
+     $_ORNOT_                        9
+     $_OR_                          74
+     $_XNOR_                        14
+     $_XOR_                         61
+
+2.27. Executing CHECK pass (checking for obvious problems).
+Checking module clk_source_switch...
+Found and reported 0 problems.
+
+3. Executing CHECK pass (checking for obvious problems).
+Checking module clk_source_switch...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== clk_source_switch ===
+
+   Number of wires:                340
+   Number of wire bits:            546
+   Number of public wires:          46
+   Number of public wire bits:     145
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                490
+     $_ANDNOT_                      74
+
+--- latch evidence ---
+DLATCH cell occurrences in netlist : 0
+real latch warnings in log        : 0 (PROC_DLATCH pass banner excluded)
+non-edge-sensitive always in netlist: 0
+sequential DFF cells in stat       : 122
+edge-sensitive always blocks in netlist: 122
+
+LATCH_FREE_VERDICT: PASS (no $_DLATCH cell, no latch warning, no non-clock always)
+[run_synth] synthesis + latch-free gate PASS
+[run_all] stage '2/4 Yosys synthesis latch-free gate' exit=0
+
+##############################################################################
+# STAGE: 3/4 stale-ack mutation gate
+# CMD  : sim/run_mutation.sh
+##############################################################################
+[run_mutation] compile TB + STALE-ACK mutant (good RTL NOT compiled)
+[run_mutation] === mutant phase_mode=0 (isolated CWD=verification/mutants/run) ===
+[run_mutation] TB: errors=4 SIM_RESULT FAIL phase_mode=0 errors=4 checks=48
+[run_mutation] TB_SUMMARY phase_mode=0 errors=4 checks=48 acks=8 beats=[s0=127,s1=31,s2=18,s3=15] edges=[222,226,139,246]
+    TB_ERROR t=2645.000 ns: consumer: tag=127 != src count=126 (phantom pulse)
+    TB_ERROR t=2645.000 ns: scoreboard mismatch t=2645.000: DUT(p=1,s=0,tag=127) GOLD(p=0,s=0,tag=126)
+    TB_ERROR t=2650.000 ns: scoreboard mismatch t=2650.000: DUT(p=0,s=0,tag=127) GOLD(p=0,s=0,tag=126)
+    TB_ERROR t=2655.000 ns: consumer: DUP tag src=0 tag=127 -> extra beat from stale ack?
+[run_mutation] independent checker: CAUGHT (exit=1)
+      [FAIL] simulation verdict — missing SIM_RESULT PASS or TB_ERROR present
+      [FAIL] C3 output shift re-derivation — 1 mismatches
+      [FAIL] Phase F window count — marker=22 py=21 grid=2600..3030
+    checks=17 failures=3 verdict=FAIL
+[run_mutation] === mutant phase_mode=1 (isolated CWD=verification/mutants/run) ===
+[run_mutation] TB: errors=4 SIM_RESULT FAIL phase_mode=1 errors=4 checks=48
+[run_mutation] TB_SUMMARY phase_mode=1 errors=4 checks=48 acks=8 beats=[s0=158,s1=32,s2=19,s3=16] edges=[276,240,150,259]
+    TB_ERROR t=2630.000 ns: scoreboard mismatch t=2630.000: DUT(p=1,s=0,tag=157) GOLD(p=0,s=0,tag=156)
+    TB_ERROR t=2630.000 ns: consumer: tag=157 != src count=156 (phantom pulse)
+    TB_ERROR t=2635.000 ns: scoreboard mismatch t=2635.000: DUT(p=0,s=0,tag=157) GOLD(p=0,s=0,tag=156)
+    TB_ERROR t=2640.000 ns: consumer: DUP tag src=0 tag=157 -> extra beat from stale ack?
+[run_mutation] independent checker: CAUGHT (exit=1)
+      [FAIL] simulation verdict — missing SIM_RESULT PASS or TB_ERROR present
+      [FAIL] C3 output shift re-derivation — 1 mismatches
+      [FAIL] Phase F window count — marker=27 py=26 grid=2590..3015
+    checks=17 failures=3 verdict=FAIL
+[run_mutation] === mutant phase_mode=2 (isolated CWD=verification/mutants/run) ===
+[run_mutation] TB: errors=5 SIM_RESULT FAIL phase_mode=2 errors=5 checks=48
+[run_mutation] TB_SUMMARY phase_mode=2 errors=5 checks=48 acks=8 beats=[s0=106,s1=24,s2=16,s3=25] edges=[185,178,120,403]
+    TB_ERROR t=2640.000 ns: scoreboard mismatch t=2640.000: DUT(p=1,s=0,tag=106) GOLD(p=0,s=0,tag=105)
+    TB_ERROR t=2640.000 ns: consumer: tag=106 != src count=105 (phantom pulse)
+    TB_ERROR t=2645.000 ns: scoreboard mismatch t=2645.000: DUT(p=0,s=0,tag=106) GOLD(p=0,s=0,tag=105)
+    TB_ERROR t=2650.000 ns: scoreboard mismatch t=2650.000: DUT(p=0,s=0,tag=106) GOLD(p=0,s=0,tag=105)
+    TB_ERROR t=2655.000 ns: consumer: DUP tag src=0 tag=106 -> extra beat from stale ack?
+[run_mutation] independent checker: CAUGHT (exit=1)
+      [FAIL] simulation verdict — missing SIM_RESULT PASS or TB_ERROR present
+      [FAIL] C3 output shift re-derivation — 1 mismatches
+      [FAIL] Phase F window count — marker=19 py=18 grid=2595..3025
+    checks=17 failures=3 verdict=FAIL
+mutant phase_mode=0
+  tb_error_lines      : 4
+  tb_verdict          : SIM_RESULT FAIL phase_mode=0 errors=4 checks=48
+  tb_summary          : TB_SUMMARY phase_mode=0 errors=4 checks=48 acks=8 beats=[s0=127,s1=31,s2=18,s3=15] edges=[222,226,139,246]
+  tb_caught           : 1 (need TB_ERROR + SIM_RESULT FAIL)
+  checker_exit        : 1
+  checker_caught      : 1 (need nonzero)
+  first TB_ERRORs    :
+    TB_ERROR t=2645.000 ns: consumer: tag=127 != src count=126 (phantom pulse)
+    TB_ERROR t=2645.000 ns: scoreboard mismatch t=2645.000: DUT(p=1,s=0,tag=127) GOLD(p=0,s=0,tag=126)
+    TB_ERROR t=2650.000 ns: scoreboard mismatch t=2650.000: DUT(p=0,s=0,tag=127) GOLD(p=0,s=0,tag=126)
+    TB_ERROR t=2655.000 ns: consumer: DUP tag src=0 tag=127 -> extra beat from stale ack?
+  checker failures    :
+      [FAIL] simulation verdict — missing SIM_RESULT PASS or TB_ERROR present
+      [FAIL] C3 output shift re-derivation — 1 mismatches
+      [FAIL] Phase F window count — marker=22 py=21 grid=2600..3030
+
+mutant phase_mode=1
+  tb_error_lines      : 4
+  tb_verdict          : SIM_RESULT FAIL phase_mode=1 errors=4 checks=48
+  tb_summary          : TB_SUMMARY phase_mode=1 errors=4 checks=48 acks=8 beats=[s0=158,s1=32,s2=19,s3=16] edges=[276,240,150,259]
+  tb_caught           : 1 (need TB_ERROR + SIM_RESULT FAIL)
+  checker_exit        : 1
+  checker_caught      : 1 (need nonzero)
+  first TB_ERRORs    :
+    TB_ERROR t=2630.000 ns: scoreboard mismatch t=2630.000: DUT(p=1,s=0,tag=157) GOLD(p=0,s=0,tag=156)
+    TB_ERROR t=2630.000 ns: consumer: tag=157 != src count=156 (phantom pulse)
+    TB_ERROR t=2635.000 ns: scoreboard mismatch t=2635.000: DUT(p=0,s=0,tag=157) GOLD(p=0,s=0,tag=156)
+    TB_ERROR t=2640.000 ns: consumer: DUP tag src=0 tag=157 -> extra beat from stale ack?
+  checker failures    :
+      [FAIL] simulation verdict — missing SIM_RESULT PASS or TB_ERROR present
+      [FAIL] C3 output shift re-derivation — 1 mismatches
+      [FAIL] Phase F window count — marker=27 py=26 grid=2590..3015
+
+mutant phase_mode=2
+  tb_error_lines      : 5
+  tb_verdict          : SIM_RESULT FAIL phase_mode=2 errors=5 checks=48
+  tb_summary          : TB_SUMMARY phase_mode=2 errors=5 checks=48 acks=8 beats=[s0=106,s1=24,s2=16,s3=25] edges=[185,178,120,403]
+  tb_caught           : 1 (need TB_ERROR + SIM_RESULT FAIL)
+  checker_exit        : 1
+  checker_caught      : 1 (need nonzero)
+  first TB_ERRORs    :
+    TB_ERROR t=2640.000 ns: scoreboard mismatch t=2640.000: DUT(p=1,s=0,tag=106) GOLD(p=0,s=0,tag=105)
+    TB_ERROR t=2640.000 ns: consumer: tag=106 != src count=105 (phantom pulse)
+    TB_ERROR t=2645.000 ns: scoreboard mismatch t=2645.000: DUT(p=0,s=0,tag=106) GOLD(p=0,s=0,tag=105)
+    TB_ERROR t=2650.000 ns: scoreboard mismatch t=2650.000: DUT(p=0,s=0,tag=106) GOLD(p=0,s=0,tag=105)
+    TB_ERROR t=2655.000 ns: consumer: DUP tag src=0 tag=106 -> extra beat from stale ack?
+  checker failures    :
+      [FAIL] simulation verdict — missing SIM_RESULT PASS or TB_ERROR present
+      [FAIL] C3 output shift re-derivation — 1 mismatches
+      [FAIL] Phase F window count — marker=19 py=18 grid=2595..3025
+
+Mutation testing summary — mutant: clk_source_switch_stale_ack.v
+==================================================
+MUTATION_GATE: PASS — stale-ack extra-beat defect is detected by TB and
+               the independent wave checker in all phase modes.
+[run_mutation] Mutation gate PASS (mutant killed)
+[run_all] stage '3/4 stale-ack mutation gate' exit=0
+
+##############################################################################
+# STAGE: 4/4 multi-phase waveform rendering
+# CMD  : sim/run_render.sh
+##############################################################################
+[run_render] interpreter: /workspace/.venv/bin/python (matplotlib 3.11.2)
+[render] waves/waveform_phase0_full.png  (+svg)
+[render] waves/waveform_phase0_zoom_E.png  (+svg)
+[render] waves/waveform_phase0_zoom_F.png  (+svg)
+[render] waves/waveform_phase0_zoom_B.png  (+svg)
+[render] waves/waveform_phase1_full.png  (+svg)
+[render] waves/waveform_phase1_zoom_E.png  (+svg)
+[render] waves/waveform_phase1_zoom_F.png  (+svg)
+[render] waves/waveform_phase1_zoom_B.png  (+svg)
+[render] waves/waveform_phase2_full.png  (+svg)
+[render] waves/waveform_phase2_zoom_E.png  (+svg)
+[render] waves/waveform_phase2_zoom_F.png  (+svg)
+[render] waves/waveform_phase2_zoom_B.png  (+svg)
+[render] waves/multiphase_clocks.png
+[render] waves/multiphase_clocks.svg
+[render] done
+[run_render] rendered waveform PNGs: 12 phase figures + multiphase=1
+[run_render] RENDER PASS
+[run_all] stage '4/4 multi-phase waveform rendering' exit=0
+
+============================================================================
+ RUN_ALL GATE SUMMARY  (root=/workspace)
+============================================================================
+  1/4 simulation + independent wave check    rc=0
+  2/4 Yosys synthesis latch-free gate        rc=0
+  3/4 stale-ack mutation gate                rc=0
+  4/4 multi-phase waveform rendering         rc=0
+
+Key evidence:
+  --- reports/wave_check_phase0.txt
+        [PASS] source S2 has no rising edge after 2 marker t=1803.5 (stop takes effect)
+        [PASS] source S1 has no rising edge after 1 marker t=3378.5 (stop takes effect)
+        [PASS] VCD waveform present — 159638 bytes
+      checks=18 failures=0 verdict=PASS
+  --- reports/synth_report.txt
+      LATCH_FREE_VERDICT: PASS (no $_DLATCH cell, no latch warning, no non-clock always)
+  --- reports/mutation_report.txt
+            [FAIL] simulation verdict — missing SIM_RESULT PASS or TB_ERROR present
+            [FAIL] C3 output shift re-derivation — 1 mismatches
+            [FAIL] Phase F window count — marker=19 py=18 grid=2595..3025
+      MUTATION_GATE: PASS — stale-ack extra-beat defect is detected by TB and
+  --- waves/ figures:
+      waves/multiphase_clocks.png
+      waves/waveform_phase0_full.png
+      waves/waveform_phase0_zoom_B.png
+      waves/waveform_phase0_zoom_E.png
+      waves/waveform_phase0_zoom_F.png
+      waves/waveform_phase1_full.png
+      waves/waveform_phase1_zoom_B.png
+      waves/waveform_phase1_zoom_E.png
+      waves/waveform_phase1_zoom_F.png
+      waves/waveform_phase2_full.png
+      waves/waveform_phase2_zoom_B.png
+      waves/waveform_phase2_zoom_E.png
+      waves/waveform_phase2_zoom_F.png
+
+RUN_ALL: ALL GATES GREEN (simulation x3 modes, independent checker, synthesis latch-free,
+         mutation killed in all modes, waveform figures rendered).
+RUN_ALL_EXIT=0
